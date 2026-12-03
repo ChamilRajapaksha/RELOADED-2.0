@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RELOADED 2.0 | VIP Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #090e06;
+            --olive-dark: #192410;
+            --olive-mid: #3a4f23;
+            --olive-light: #5c7538;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --cream: #f8f6f0;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(circle at 50% 25%, rgba(92, 117, 56, 0.32), transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.14), transparent 50%),
+                linear-gradient(160deg, #0b1107 0%, #15200d 50%, #070b05 100%);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle Luxury Grid Overlay */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Gold Particle Canvas */
+        #bgParticles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Dark Edge Vignette for Contrast */
+        .bg-vignette {
+            position: fixed;
+            inset: 0;
+            box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.85);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .vip-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(145deg, rgba(26, 38, 17, 0.88), rgba(11, 17, 8, 0.94));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 24px;
+            padding: 35px 25px;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.8), 0 0 35px rgba(212, 175, 55, 0.08), inset 0 0 22px rgba(212, 175, 55, 0.08);
+            text-align: center;
+        }
+
+        .top-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--gold-light);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            line-height: 1.1;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            margin-bottom: 6px;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: #c5ceb8;
+            margin-bottom: 22px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.42);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+            border-radius: 12px;
+            padding: 10px 5px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .time-box small {
+            font-size: 0.65rem;
+            color: #9ba68e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .details-box {
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+        }
+
+        .detail-row:last-child { margin-bottom: 0; }
+
+        .detail-icon {
+            font-size: 1.1rem;
+            background: rgba(212, 175, 55, 0.15);
+            padding: 6px;
+            border-radius: 8px;
+            line-height: 1;
+        }
+
+        .detail-text strong {
+            display: block;
+            color: var(--gold-light);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .detail-text span {
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            padding: 5px 12px;
+            background: rgba(212, 175, 55, 0.18);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.76rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .map-btn:hover {
+            background: var(--gold);
+            color: var(--bg-deep);
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 9px;
+            border: none;
+            background: transparent;
+            color: #9ba68e;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: var(--olive-mid);
+            color: var(--cream);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            background: rgba(0, 0, 0, 0.38);
+            color: var(--cream);
+            font-size: 0.88rem;
+            font-family: inherit;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input::placeholder { color: #7d8a70; }
+        input:focus { border-color: var(--gold); background: rgba(0, 0, 0, 0.58); }
+
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), #b58e22);
+            color: var(--bg-deep);
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .error-text {
+            color: #ff6b6b;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .vip-pass-unlocked {
+            display: none;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: linear-gradient(135deg, rgba(58, 79, 35, 0.42), rgba(20, 30, 14, 0.85));
+            border: 1.5px solid var(--gold);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .pass-header {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .guest-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--cream);
+            margin-bottom: 12px;
+        }
+
+        .whatsapp-join-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            background: var(--whatsapp);
+            color: #06140b;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 13px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            transition: 0.3s;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-join-btn:hover {
+            background: #20bd5a;
+            transform: scale(1.02);
+        }
+
+        .footer {
+            margin-top: 22px;
+            font-size: 0.72rem;
+            color: #7d8a70;
+            letter-spacing: 1px;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<canvas id="bgParticles"></canvas>
+<div class="bg-vignette"></div>
+
+<div class="vip-card">
+    <div class="top-tag">✦ Exclusive Batch Reunion ✦</div>
+    <h1>RELOADED 2.0</h1>
+    <p class="tagline">Reliving Old Memories, Creating New Ones</p>
+
+    <div class="countdown">
+        <div class="time-box"><span id="days">00</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
+    </div>
+
+    <div class="details-box">
+        <div class="detail-row">
+            <div class="detail-icon">📅</div>
+            <div class="detail-text">
+                <strong>Date & Time</strong>
+                <span>December 20, 2026 | 9:00 AM Onwards</span>
+            </div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-icon">📍</div>
+            <div class="detail-text">
+                <strong>Venue</strong>
+                <span>Heritage Grand, Badulla</span><br>
+                <a href="https://www.google.com/maps/search/?api=1&query=Heritage+Grand+Badulla" target="_blank" class="map-btn">
+                    🗺️ View on Google Maps
+                </a>
+            </div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-icon">👔</div>
+            <div class="detail-text">
+                <strong>Dress Code</strong>
+                <span>Olive Green & Gold / Smart Casual</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="gateContainer">
+        <div class="tabs">
+            <button class="tab-btn active" id="tabPasscode" onclick="switchTab('passcode')">🔑 Have a Passcode</button>
+            <button class="tab-btn" id="tabRequest" onclick="switchTab('request')">📩 Request Access</button>
+        </div>
+
+        <div id="passcodeForm" class="form-group">
+            <input type="text" id="memberName" placeholder="Enter Your Full Name">
+            <input type="password" id="passcodeInput" placeholder="Enter Batch Passcode">
+            <button class="action-btn" onclick="unlockPass()">Unlock VIP Pass</button>
+        </div>
+
+        <div id="requestForm" class="form-group" style="display: none;">
+            <input type="text" id="reqName" placeholder="Enter Your Full Name">
+            <button class="action-btn" onclick="requestApproval()" style="background: linear-gradient(135deg, #5c7538, #3a4f23); color: #fff;">
+                💬 Request Passcode via WhatsApp
+            </button>
+        </div>
+
+        <p class="error-text" id="errorText"></p>
+    </div>
+
+    <div class="vip-pass-unlocked" id="unlockedSection">
+        <div class="pass-header">✓ Verified VIP Guest Pass</div>
+        <div class="guest-name" id="verifiedGuestName">GUEST NAME</div>
+        <p style="font-size: 0.82rem; color: #c5ceb8; margin-bottom: 14px;">
+            Your invitation is verified. Join the official WhatsApp group below:
+        </p>
+        <a href="https://chat.whatsapp.com/https://chat.whatsapp.com/DwHXXrIVl0U3XfDW9RhGSN" target="_blank" class="whatsapp-join-btn">
+            💬 Join Official WhatsApp Group
+        </a>
+    </div>
+
+    <div class="footer">RELOADED 2.0 • ORGANIZING COMMITTEE</div>
+</div>
+
+<script>
+    const EVENT_DATE = "December 20, 2026 09:00:00"; 
+    const SECRET_PASSCODE = "2026";                   
+    const ORGANIZER_PHONE = "947XXXXXXXX";            
+
+    function switchTab(tab) {
+        const errorText = document.getElementById("errorText");
+        errorText.style.display = "none";
+
+        if (tab === 'passcode') {
+            document.getElementById("tabPasscode").classList.add("active");
+            document.getElementById("tabRequest").classList.remove("active");
+            document.getElementById("passcodeForm").style.display = "flex";
+            document.getElementById("requestForm").style.display = "none";
+        } else {
+            document.getElementById("tabRequest").classList.add("active");
+            document.getElementById("tabPasscode").classList.remove("active");
+            document.getElementById("requestForm").style.display = "flex";
+            document.getElementById("passcodeForm").style.display = "none";
+        }
+    }
+
+    function unlockPass() {
+        const name = document.getElementById("memberName").value.trim();
+        const code = document.getElementById("passcodeInput").value.trim();
+        const errorText = document.getElementById("errorText");
+
+        if (!name) {
+            errorText.textContent = "⚠️ Please enter your name.";
+            errorText.style.display = "block";
+            return;
+        }
+
+        if (code === SECRET_PASSCODE) {
+            errorText.style.display = "none";
+            document.getElementById("gateContainer").style.display = "none";
+            document.getElementById("verifiedGuestName").textContent = name.toUpperCase();
+            document.getElementById("unlockedSection").style.display = "block";
+        } else {
+            errorText.textContent = "❌ Invalid passcode! Use the 'Request Access' tab if you don't have one.";
+            errorText.style.display = "block";
+        }
+    }
+
+    function requestApproval() {
+        const reqName = document.getElementById("reqName").value.trim();
+        const errorText = document.getElementById("errorText");
+
+        if (!reqName) {
+            errorText.textContent = "⚠️ Please enter your full name.";
+            errorText.style.display = "block";
+            return;
+        }
+
+        errorText.style.display = "none";
+        const message = encodeURIComponent(`Hi! I'm ${reqName}. Please share the passcode to join the RELOADED 2.0 Get-Together WhatsApp group.`);
+        window.open(`https://wa.me/${ORGANIZER_PHONE}?text=${message}`, '_blank');
+    }
+
+    const targetTime = new Date(EVENT_DATE).getTime();
+    setInterval(() => {
+        const now = new Date().getTime();
+        const diff = targetTime - now;
+
+        if (diff > 0) {
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = d < 10 ? "0" + d : d;
+            document.getElementById("hours").textContent = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").textContent = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").textContent = s < 10 ? "0" + s : s;
+        }
+    }, 1000);
+
+    // Subtle Gold Dust Particles Background
+    const canvas = document.getElementById("bgParticles");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+        constructor() {
+            this.reset();
+        }
+        reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2.2 + 0.6;
+            this.speedY = -(Math.random() * 0.35 + 0.1);
+            this.speedX = (Math.random() - 0.5) * 0.25;
+            this.alpha = Math.random() * 0.55 + 0.15;
+            this.pulse = Math.random() * Math.PI * 2;
+        }
+        update() {
+            this.y += this.speedY;
+            this.x += this.speedX;
+            this.pulse += 0.02;
+            if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+                this.reset();
+                this.y = canvas.height + 10;
+            }
+        }
+        draw() {
+            const currentAlpha = this.alpha * (0.65 + 0.35 * Math.sin(this.pulse));
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(243, 229, 171, ${currentAlpha})`;
+            ctx.fill();
+        }
+    }
+
+    const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 22000));
+    for (let i = 0; i < count; i++) particles.push(new Particle());
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.update();
+            p.draw();
+        });
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+</script>
+
+</body>
+</html>
